@@ -1,0 +1,91 @@
+{
+  "app_name": "HRMS",
+  "common": {
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "add": "إضافة",
+    "view": "عرض",
+    "search": "بحث",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "saved_success": "تم الحفظ بنجاح",
+    "updated_success": "تم التعديل بنجاح",
+    "deleted_success": "تم الحذف بنجاح",
+    "confirm_update_title": "تأكيد التعديل",
+    "confirm_update_message": "هل أنت متأكد من حفظ التعديلات؟",
+    "confirm_delete_title": "تأكيد الحذف",
+    "confirm_delete_message": "هل أنت متأكد من حذف هذا العنصر؟",
+    "required_field": "من فضلك ادخال بيانات الحقل"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "email_or_username": "البريد الإلكتروني أو اسم المستخدم",
+    "password": "كلمة المرور",
+    "remember_me": "تذكرني",
+    "invalid_credentials": "بيانات الدخول غير صحيحة"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "employees": "الموظفين",
+    "roles": "مجموعات الصلاحيات",
+    "users": "مستخدمين النظام",
+    "general_settings": "الإعدادات العامة",
+    "holidays": "الإجازات الرسمية",
+    "attendance": "الحضور والانصراف",
+    "payroll": "تقرير الرواتب"
+  },
+  "roles": {
+    "title": "مجموعات الصلاحيات",
+    "group_name": "اسم المجموعة",
+    "all_permissions": "كل الصلاحيات",
+    "private_custom": "تخصيص صلاحيات",
+    "permissions": "الصلاحيات",
+    "page": "الصفحة",
+    "cannot_delete_assigned_role": "لا يمكن حذف المجموعة لوجود مستخدمين مرتبطين بها"
+  },
+  "employees": {
+    "title": "الموظفين",
+    "add_employee": "إضافة موظف",
+    "basic_info": "البيانات الأساسية",
+    "work_info": "بيانات العمل",
+    "name": "اسم الموظف",
+    "national_id": "الرقم القومي",
+    "phone": "رقم التليفون",
+    "address": "العنوان",
+    "gender": "النوع",
+    "nationality": "الجنسية",
+    "birth_date": "تاريخ الميلاد",
+    "contract_date": "تاريخ التعاقد",
+    "salary": "الراتب",
+    "check_in_time": "موعد الحضور",
+    "check_out_time": "موعد الانصراف"
+  },
+  "general_settings": {
+    "title": "الإعدادات العامة",
+    "overtime": "الإضافة",
+    "deduction": "الخصم",
+    "weekly_holiday_1": "يوم الإجازة الرسمي 1",
+    "weekly_holiday_2": "يوم الإجازة الرسمي 2"
+  },
+  "attendance": {
+    "title": "الحضور والانصراف",
+    "import_excel": "استيراد Excel",
+    "from_date": "من",
+    "to_date": "إلى",
+    "department": "القسم",
+    "check_in": "وقت الحضور",
+    "check_out": "وقت الانصراف",
+    "present": "حاضر",
+    "absent": "غائب",
+    "leave": "إجازة"
+  },
+  "payroll": {
+    "title": "تقرير الرواتب",
+    "print_payslip": "طباعة مفردات الراتب",
+    "basic_salary": "الراتب الأساسي",
+    "attendance_days": "أيام الحضور",
+    "overtime_amount": "الإضافي بالساعات",
+    "deduction_amount": "الخصم بالساعات"
+  }
+}
