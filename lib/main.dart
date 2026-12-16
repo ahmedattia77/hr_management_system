@@ -3,10 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hr_management_system/core/routing/app_router.dart';
 import 'package:hr_management_system/core/routing/app_routes.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://knnzcylygnumbrecugvt.supabase.co',
+    publishableKey: 'sb_publishable_rPi9xeSl8N6EIH5JsHyIbg_YOIUDe4-',
+  );
   await EasyLocalization.ensureInitialized();
   await ScreenUtil.ensureScreenSize();
 
@@ -38,7 +43,7 @@ class HrmsApp extends StatelessWidget {
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           theme: AppTheme.lightTheme,
-          initialRoute: AppRoutes.login,
+          initialRoute: AppRoutes.initial,
           onGenerateRoute: AppRouter.onGenerateRoute,
         );
       },

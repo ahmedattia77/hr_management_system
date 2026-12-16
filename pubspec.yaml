@@ -38,6 +38,7 @@ dependencies:
   easy_localization: ^3.0.8
   get_it: ^9.3.0
   flutter_bloc: ^9.1.2
+  supabase_flutter: ^2.18.5
 
 dev_dependencies:
   flutter_test:
