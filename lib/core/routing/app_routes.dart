@@ -1,6 +1,6 @@
 abstract final class AppRoutes {
   static const String login = '/login';
-  static const String home = '/';
+  static const String initial = '/';
   static const String employees = '/employees';
   static const String roles = '/roles';
   static const String users = '/users';

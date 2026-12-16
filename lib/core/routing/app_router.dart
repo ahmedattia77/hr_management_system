@@ -1,21 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:hr_management_system/core/routing/auth_gate.dart';
 import 'app_routes.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case AppRoutes.login:
-        return _buildRoute(
-          const _PlaceholderScreen(titleKey: 'auth.login'),
-          settings,
-        );
+      case AppRoutes.initial:
+        return _buildRoute(const AuthGate(), settings);
 
-      case AppRoutes.home:
-        return _buildRoute(
-          const _PlaceholderScreen(titleKey: 'navigation.home'),
-          settings,
-        );
+      // case AppRoutes.initial:
+      //   return _buildRoute(const LoginScreen(), settings);
 
       case AppRoutes.employees:
         return _buildRoute(
