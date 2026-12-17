@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_management_system/features/auth/domain/entities/app_module.dart';
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
@@ -23,62 +22,49 @@ List<NavDestination> buildAllowedNavItems(
   UserEntity user, {
   required Map<AppModule, Widget> screens,
 }) {
+  final hasAnySettingsAccess =
+      user.hasAccessTo(AppModule.generalSettings) ||
+      user.hasAccessTo(AppModule.holidays) ||
+      user.hasAccessTo(AppModule.roles) ||
+      user.hasAccessTo(AppModule.users);
+
   final allItems = <NavDestination>[
-    NavDestination(
-      module: AppModule.employees,
-      labelKey: 'navigation.employees'.tr(),
-      icon: Icons.badge_outlined,
-      activeIcon: Icons.badge,
-      screen: screens[AppModule.employees] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.attendance,
-      labelKey: 'navigation.attendance'.tr(),
-      icon: Icons.access_time_outlined,
-      activeIcon: Icons.access_time,
-      screen: screens[AppModule.attendance] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.holidays,
-      labelKey: 'navigation.holidays'.tr(),
-      icon: Icons.event_available_outlined,
-      activeIcon: Icons.event_available,
-      screen: screens[AppModule.holidays] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.payroll,
-      labelKey: 'navigation.payroll'.tr(),
-      icon: Icons.payments_outlined,
-      activeIcon: Icons.payments,
-      screen: screens[AppModule.payroll] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.users,
-      labelKey: 'navigation.users'.trim(),
-      icon: Icons.manage_accounts_outlined,
-      activeIcon: Icons.manage_accounts,
-      screen: screens[AppModule.users] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.roles,
-      labelKey: 'navigation.roles'.tr(),
-      icon: Icons.admin_panel_settings_outlined,
-      activeIcon: Icons.admin_panel_settings,
-      screen: screens[AppModule.roles] ?? const SizedBox.shrink(),
-    ),
-    NavDestination(
-      module: AppModule.generalSettings,
-      labelKey: 'navigation.general_settings'.tr(),
-      icon: Icons.settings_outlined,
-      activeIcon: Icons.settings,
-      screen: screens[AppModule.generalSettings] ?? const SizedBox.shrink(),
-    ),
+    if (user.hasAccessTo(AppModule.employees) &&
+        screens.containsKey(AppModule.employees))
+      NavDestination(
+        module: AppModule.employees,
+        labelKey: 'navigation.employees',
+        icon: Icons.badge_outlined,
+        activeIcon: Icons.badge,
+        screen: screens[AppModule.employees]!,
+      ),
+    if (user.hasAccessTo(AppModule.attendance) &&
+        screens.containsKey(AppModule.attendance))
+      NavDestination(
+        module: AppModule.attendance,
+        labelKey: 'navigation.attendance',
+        icon: Icons.access_time_outlined,
+        activeIcon: Icons.access_time,
+        screen: screens[AppModule.attendance]!,
+      ),
+    if (user.hasAccessTo(AppModule.payroll) &&
+        screens.containsKey(AppModule.payroll))
+      NavDestination(
+        module: AppModule.payroll,
+        labelKey: 'navigation.payroll',
+        icon: Icons.payments_outlined,
+        activeIcon: Icons.payments,
+        screen: screens[AppModule.payroll]!,
+      ),
+    if (hasAnySettingsAccess && screens.containsKey(AppModule.generalSettings))
+      NavDestination(
+        module: AppModule.generalSettings,
+        labelKey: 'navigation.settings',
+        icon: Icons.settings_outlined,
+        activeIcon: Icons.settings,
+        screen: screens[AppModule.generalSettings]!,
+      ),
   ];
 
-  return allItems
-      .where(
-        (item) =>
-            user.hasAccessTo(item.module) && screens.containsKey(item.module),
-      )
-      .toList();
+  return allItems;
 }

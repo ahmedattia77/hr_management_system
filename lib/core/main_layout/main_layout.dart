@@ -18,10 +18,6 @@ class _MainLayoutState extends State<MainLayout> {
   late final List<NavDestination> _navItems = _initNavItems();
 
   List<NavDestination> _initNavItems() {
-    final role = widget.user.role;
-    print(
-      'isFullAccess: ${role?.hasAllPermissions}, permissions: ${role?.permissions}',
-    );
     final screens = <AppModule, Widget>{
       for (final module in AppModule.values)
         module: _ModulePlaceholder(labelKey: 'nav.${module.key}'),
