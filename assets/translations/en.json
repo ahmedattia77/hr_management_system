@@ -23,7 +23,9 @@
     "email_or_username": "Email or Username",
     "password": "Password",
     "remember_me": "Remember me",
+    "powered_by": "powered by",
     "invalid_credentials": "Invalid credentials"
+    
   },
   "navigation": {
     "home": "Home",
@@ -31,6 +33,7 @@
     "roles": "Roles & Permissions",
     "users": "System Users",
     "general_settings": "General Settings",
+    "settings": "settings",
     "holidays": "Official Holidays",
     "attendance": "Attendance",
     "payroll": "Payroll Report"

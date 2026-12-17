@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
+  // colon colors
+  static const Color wihte = Colors.white;
   // Primary Brand Colors (Steel Blue / Teal-Blue from UI)
   static const Color primary = Color(0xFF4382A5);
   static const Color primaryDark = Color(0xFF2F6380);

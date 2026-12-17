@@ -23,6 +23,7 @@
     "email_or_username": "البريد الإلكتروني أو اسم المستخدم",
     "password": "كلمة المرور",
     "remember_me": "تذكرني",
+    "powered_by": "تطوير وتشغيل",
     "invalid_credentials": "بيانات الدخول غير صحيحة"
   },
   "navigation": {
@@ -31,6 +32,7 @@
     "roles": "مجموعات الصلاحيات",
     "users": "مستخدمين النظام",
     "general_settings": "الإعدادات العامة",
+    "settings": "الإعدادات",
     "holidays": "الإجازات الرسمية",
     "attendance": "الحضور والانصراف",
     "payroll": "تقرير الرواتب"

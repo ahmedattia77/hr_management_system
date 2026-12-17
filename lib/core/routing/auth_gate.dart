@@ -49,12 +49,10 @@ class _AuthGateState extends State<AuthGate> {
         if (session == null) {
           _userFuture = null;
           _loadedUserId = null;
-          // return const LoginScreen();
           return BlocProvider(
             create: (_) => AuthCubit(AuthRepositoryImpl(_authDataSource)),
             child: const LoginScreen(),
           );
-          // return const Scaffold(body: Center(child: Text('login')));
         }
 
         return FutureBuilder<UserEntity?>(
@@ -68,12 +66,11 @@ class _AuthGateState extends State<AuthGate> {
 
             final user = userSnapshot.data;
             if (userSnapshot.hasError || user == null) {
-              print(
-                'userError: ${userSnapshot.error}, userData: ${userSnapshot.data}',
+              return BlocProvider(
+                create: (_) => AuthCubit(AuthRepositoryImpl(_authDataSource)),
+                child: const LoginScreen(),
               );
-              return const LoginScreen();
             }
-
             return MainLayout(user: user);
           },
         );
