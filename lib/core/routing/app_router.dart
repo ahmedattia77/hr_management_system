@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/routing/auth_gate.dart';
+import 'package:hr_management_system/features/users/data/datasources/users_remote_datasource.dart';
+import 'package:hr_management_system/features/users/presentation/cubit/create_admin_user_cubit.dart';
+import 'package:hr_management_system/features/users/presentation/screens/add_admin_user_screen.dart';
+import 'package:hr_management_system/features/users/presentation/screens/users_screen.dart';
 import 'app_routes.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -18,15 +23,31 @@ abstract final class AppRouter {
           settings,
         );
 
+      case AppRoutes.users:
+        return MaterialPageRoute<dynamic>(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => CreateAdminUserCubit(
+              remoteDataSource: UsersRemoteDataSourceImpl(),
+            )..loadInitialData(),
+            child: const UsersScreen(),
+          ),
+        );
+
+      case AppRoutes.addAdminUser:
+        return MaterialPageRoute<dynamic>(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => CreateAdminUserCubit(
+              remoteDataSource: UsersRemoteDataSourceImpl(),
+            )..loadRoles(),
+            child: const AddAdminUserScreen(),
+          ),
+        );
+
       case AppRoutes.roles:
         return _buildRoute(
           const _PlaceholderScreen(titleKey: 'navigation.roles'),
-          settings,
-        );
-
-      case AppRoutes.users:
-        return _buildRoute(
-          const _PlaceholderScreen(titleKey: 'navigation.users'),
           settings,
         );
 
