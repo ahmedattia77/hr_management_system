@@ -1,8 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/main_layout/data/nav_destination.dart';
+import 'package:hr_management_system/core/theme/app_colors.dart';
 import 'package:hr_management_system/features/auth/domain/entities/app_module.dart';
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
+import 'package:hr_management_system/features/roles/data/datasources/roles_remote_data_source.dart';
+import 'package:hr_management_system/features/roles/data/repository/roles_repository_impl.dart';
+import 'package:hr_management_system/features/roles/presentation/cubit/roles_cubit.dart';
+import 'package:hr_management_system/features/roles/presentation/screen/roles_screen.dart';
+import 'package:hr_management_system/features/settings/presentation/screen/settings_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key, required this.user});
@@ -15,13 +23,42 @@ class MainLayout extends StatefulWidget {
 
 class _MainLayoutState extends State<MainLayout> {
   int _currentIndex = 0;
-  late final List<NavDestination> _navItems = _initNavItems();
+  late List<NavDestination> _navItems = _initNavItems();
+
+  @override
+  void didUpdateWidget(covariant MainLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.user != widget.user) {
+      _navItems = _initNavItems();
+      if (_currentIndex >= _navItems.length) {
+        _currentIndex = 0;
+      }
+    }
+  }
 
   List<NavDestination> _initNavItems() {
     final screens = <AppModule, Widget>{
       for (final module in AppModule.values)
-        module: _ModulePlaceholder(labelKey: 'nav.${module.key}'),
+        module: _ModulePlaceholder(labelKey: 'navigation.${module.key}'),
+      AppModule.generalSettings: SettingsScreen(
+        user: widget.user,
+        onRolesTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => BlocProvider(
+                create: (_) => RolesCubit(
+                  RolesRepositoryImpl(
+                    RolesRemoteDataSourceImpl(Supabase.instance.client),
+                  ),
+                )..loadRoles(),
+                child: RolesScreen(),
+              ),
+            ),
+          );
+        },
+      ),
     };
+
     return buildAllowedNavItems(widget.user, screens: screens);
   }
 
@@ -43,7 +80,7 @@ class _MainLayoutState extends State<MainLayout> {
         currentIndex: safeIndex,
         onTap: (index) => setState(() => _currentIndex = index),
         type: BottomNavigationBarType.fixed,
-        backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+        backgroundColor: isDark ? AppColors.textPrimary : Colors.white,
         selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: isDark ? Colors.white60 : Colors.black54,
         items: _navItems
