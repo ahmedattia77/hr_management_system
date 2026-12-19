@@ -109,6 +109,31 @@
     "role": "Role",
     "status": "Status",
     "active": "Active",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "add_admin_title": "Add New Admin",
+    "breadcrumb_users": "System Users",
+    "full_name": "Full Name",
+    "full_name_hint": "Full Name",
+    "username": "Username",
+    "username_hint": "Username",
+    "email": "Email",
+    "email_hint": "Example@gmail.com",
+    "password": "Password",
+    "password_hint": "Password",
+    "roles": "Roles & Permissions",
+    "roles_hint": "Select Role",
+    "save": "Save",
+    "errors": {
+      "create_failed": "Failed to create user",
+      "invalid_user_payload": "Invalid user payload",
+      "edge_function_error": "Edge Function error",
+      "roles_load_failed": "Failed to load roles",
+      "required_field": "This field is required",
+      "invalid_email": "Enter a valid email address",
+      "password_min_length": "Password must be at least 6 characters"
+    },
+    "messages": {
+      "created_success": "User created successfully"
+    }
   }
 }

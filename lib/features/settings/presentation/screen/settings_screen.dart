@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hr_management_system/core/routing/app_routes.dart';
 import 'package:hr_management_system/features/auth/domain/entities/app_module.dart';
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
 
@@ -55,7 +56,9 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.manage_accounts_outlined,
                 title: 'navigation.users'.tr(),
                 subtitle: 'settings.users_subtitle'.tr(),
-                onTap: onUsersTap,
+                onTap: () async {
+                  Navigator.of(context).pushNamed(AppRoutes.users);
+                },
               ),
               SizedBox(height: 10.h),
             ],

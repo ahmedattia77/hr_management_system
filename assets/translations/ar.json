@@ -103,12 +103,37 @@
     "general_subtitle": "تفضيلات التطبيق واللغة"
   },
   "users": {
+    "add_admin_title": "اضافة مستخدم",
+    "breadcrumb_users": "مستخدمين النظام",
+    "full_name": "الاسم بالكامل",
+    "full_name_hint": "الاسم بالكامل",
+    "username": "اسم المستخدم",
+    "username_hint": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "email_hint": "Example@gmail.com",
+    "password": "الباسورد",
+    "password_hint": "الباسورد",
+    "roles": "الصلاحيات",
+    "roles_hint": "الصلاحيات",
+    "save": "حفظ",
     "title": "مستخدمين النظام",
     "add_user": "إضافة مستخدم",
     "name": "اسم المستخدم",
     "role": "مجموعة الصلاحيات",
     "status": "الحالة",
     "active": "نشط",
-    "inactive": "غير نشط"
+    "inactive": "غير نشط",
+    "errors": {
+      "create_failed": "تعذر إنشاء المستخدم",
+      "invalid_user_payload": "صيغة بيانات المستخدم غير صحيحة",
+      "edge_function_error": "خطأ في Edge Function",
+      "roles_load_failed": "تعذر تحميل الصلاحيات",
+      "required_field": "هذا الحقل مطلوب",
+      "invalid_email": "أدخل بريدًا إلكترونيًا صحيحًا",
+      "password_min_length": "كلمة المرور يجب ألا تقل عن 6 أحرف"
+    },
+    "messages": {
+      "created_success": "تم إنشاء المستخدم بنجاح"
+    }
   }
 }
