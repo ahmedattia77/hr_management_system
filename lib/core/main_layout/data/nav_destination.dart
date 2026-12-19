@@ -28,7 +28,10 @@ List<NavDestination> buildAllowedNavItems(
       user.hasAccessTo(AppModule.roles) ||
       user.hasAccessTo(AppModule.users);
 
-  final allItems = <NavDestination>[
+  final settingsWidget =
+      screens[AppModule.generalSettings] ?? screens[AppModule.roles];
+
+  return <NavDestination>[
     if (user.hasAccessTo(AppModule.employees) &&
         screens.containsKey(AppModule.employees))
       NavDestination(
@@ -56,15 +59,13 @@ List<NavDestination> buildAllowedNavItems(
         activeIcon: Icons.payments,
         screen: screens[AppModule.payroll]!,
       ),
-    if (hasAnySettingsAccess && screens.containsKey(AppModule.generalSettings))
+    if (hasAnySettingsAccess && settingsWidget != null)
       NavDestination(
         module: AppModule.generalSettings,
         labelKey: 'navigation.settings',
         icon: Icons.settings_outlined,
         activeIcon: Icons.settings,
-        screen: screens[AppModule.generalSettings]!,
+        screen: settingsWidget,
       ),
   ];
-
-  return allItems;
 }

@@ -25,7 +25,6 @@
     "remember_me": "Remember me",
     "powered_by": "powered by",
     "invalid_credentials": "Invalid credentials"
-    
   },
   "navigation": {
     "home": "Home",
@@ -39,13 +38,18 @@
     "payroll": "Payroll Report"
   },
   "roles": {
+    "permissions_required": "Select at least one permission",
     "title": "Roles & Permissions",
+    "role_name_required": "Please enter a role name",
     "group_name": "Group Name",
     "all_permissions": "All Permissions",
     "private_custom": "Custom Permissions",
     "permissions": "Permissions",
     "page": "Page",
-    "cannot_delete_assigned_role": "Cannot delete role because users are assigned to it"
+    "cannot_delete_assigned_role": "Cannot delete role because users are assigned to it",
+    "add_role": "Add Role",
+    "edit_role": "Edit Role",
+    "no_roles_found": "No roles found yet"
   },
   "employees": {
     "title": "Employees",
@@ -90,5 +94,21 @@
     "attendance_days": "Attendance Days",
     "overtime_amount": "Overtime Hours",
     "deduction_amount": "Deduction Hours"
+  },
+  "settings": {
+    "administration": "Administration & Permissions",
+    "roles_subtitle": "Manage roles and page permissions",
+    "users_subtitle": "Manage users and assign roles",
+    "general": "General",
+    "general_subtitle": "App preferences and language"
+  },
+  "users": {
+    "title": "System Users",
+    "add_user": "Add User",
+    "name": "Username",
+    "role": "Role",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive"
   }
 }

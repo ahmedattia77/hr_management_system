@@ -38,13 +38,18 @@
     "payroll": "تقرير الرواتب"
   },
   "roles": {
+    "permissions_required": "يجب تحديد صلاحية واحدة على الأقل",
     "title": "مجموعات الصلاحيات",
+    "role_name_required": "يرجى إدخال اسم مجموعة الصلاحيات",
     "group_name": "اسم المجموعة",
     "all_permissions": "كل الصلاحيات",
     "private_custom": "تخصيص صلاحيات",
     "permissions": "الصلاحيات",
     "page": "الصفحة",
-    "cannot_delete_assigned_role": "لا يمكن حذف المجموعة لوجود مستخدمين مرتبطين بها"
+    "cannot_delete_assigned_role": "لا يمكن حذف المجموعة لوجود مستخدمين مرتبطين بها",
+    "add_role": "إضافة مجموعة صلاحيات",
+    "edit_role": "تعديل مجموعة صلاحيات",
+    "no_roles_found": "لا توجد مجموعات صلاحيات حالياً"
   },
   "employees": {
     "title": "الموظفين",
@@ -89,5 +94,21 @@
     "attendance_days": "أيام الحضور",
     "overtime_amount": "الإضافي بالساعات",
     "deduction_amount": "الخصم بالساعات"
+  },
+  "settings": {
+    "administration": "الإدارة والصلاحيات",
+    "roles_subtitle": "إدارة الأدوار وصلاحيات الصفحات",
+    "users_subtitle": "إضافة المستخدمين وربطهم بالأدوار",
+    "general": "إعدادات عامة",
+    "general_subtitle": "تفضيلات التطبيق واللغة"
+  },
+  "users": {
+    "title": "مستخدمين النظام",
+    "add_user": "إضافة مستخدم",
+    "name": "اسم المستخدم",
+    "role": "مجموعة الصلاحيات",
+    "status": "الحالة",
+    "active": "نشط",
+    "inactive": "غير نشط"
   }
 }
