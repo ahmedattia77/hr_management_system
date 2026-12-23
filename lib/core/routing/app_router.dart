@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/routing/auth_gate.dart';
+import 'package:hr_management_system/features/settings/presentation/screen/app_preferences_screen.dart';
 import 'package:hr_management_system/features/users/data/datasources/users_remote_datasource.dart';
 import 'package:hr_management_system/features/users/presentation/cubit/create_admin_user_cubit.dart';
 import 'package:hr_management_system/features/users/presentation/screens/add_admin_user_screen.dart';
@@ -33,6 +34,9 @@ abstract final class AppRouter {
             child: const UsersScreen(),
           ),
         );
+
+      case AppRoutes.appPreferences:
+        return _buildRoute(const AppPreferencesScreen(), settings);
 
       case AppRoutes.addAdminUser:
         return MaterialPageRoute<dynamic>(
