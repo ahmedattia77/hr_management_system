@@ -24,7 +24,10 @@
     "password": "كلمة المرور",
     "remember_me": "تذكرني",
     "powered_by": "تطوير وتشغيل",
-    "invalid_credentials": "بيانات الدخول غير صحيحة"
+    "invalid_credentials": "بيانات الدخول غير صحيحة",
+    "logout": "تسجيل الخروج",
+    "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "logging_out": "جاري تسجيل الخروج..."
   },
   "navigation": {
     "home": "الرئيسية",
@@ -96,11 +99,20 @@
     "deduction_amount": "الخصم بالساعات"
   },
   "settings": {
+    "app_preferences": "إعدادات التطبيق",
+    "app_preferences_subtitle": "اللغة، المظهر، وتسجيل الخروج",
+    "language": "اللغة",
+    "language_subtitle": "اللغة الحالية: {}",
+    "theme": "المظهر",
+    "theme_light": "فاتح",
+    "theme_dark": "داكن",
+    "logout_subtitle": "إنهاء الجلسة الحالية",
+    "logout": "تسجيل الخروج",
     "administration": "الإدارة والصلاحيات",
     "roles_subtitle": "إدارة الأدوار وصلاحيات الصفحات",
     "users_subtitle": "إضافة المستخدمين وربطهم بالأدوار",
     "general": "إعدادات عامة",
-    "general_subtitle": "تفضيلات التطبيق واللغة"
+    "general_subtitle": "الاضافة و الخصم و الاجازات الاسبوعية"
   },
   "users": {
     "add_admin_title": "اضافة مستخدم",

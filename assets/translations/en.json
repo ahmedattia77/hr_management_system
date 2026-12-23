@@ -24,7 +24,10 @@
     "password": "Password",
     "remember_me": "Remember me",
     "powered_by": "powered by",
-    "invalid_credentials": "Invalid credentials"
+    "invalid_credentials": "Invalid credentials",
+    "logout": "Logout",
+    "logout_confirm": "Are you sure you want to log out?",
+    "logging_out": "Signing out..."
   },
   "navigation": {
     "home": "Home",
@@ -100,7 +103,15 @@
     "roles_subtitle": "Manage roles and page permissions",
     "users_subtitle": "Manage users and assign roles",
     "general": "General",
-    "general_subtitle": "App preferences and language"
+    "general_subtitle": "Overtime, deductions, and weekly holidays",
+    "app_preferences": "App Preferences",
+    "app_preferences_subtitle": "Language, theme, and sign out",
+    "language": "Language",
+    "language_subtitle": "Current language: {}",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "logout_subtitle": "End the current session"
   },
   "users": {
     "title": "System Users",

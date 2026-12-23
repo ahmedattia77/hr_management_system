@@ -12,24 +12,22 @@ class SettingsScreen extends StatelessWidget {
     this.onRolesTap,
     this.onUsersTap,
     this.onGeneralSettingsTap,
-    this.onHolidaysTap,
+    this.onAppPreferencesTap,
   });
 
   final UserEntity user;
   final VoidCallback? onRolesTap;
   final VoidCallback? onUsersTap;
   final VoidCallback? onGeneralSettingsTap;
-  final VoidCallback? onHolidaysTap;
+  final VoidCallback? onAppPreferencesTap;
 
   @override
   Widget build(BuildContext context) {
     final canViewRoles = user.hasAccessTo(AppModule.roles);
     final canViewUsers = user.hasAccessTo(AppModule.users);
     final canViewGeneral = user.hasAccessTo(AppModule.generalSettings);
-    final canViewHolidays = user.hasAccessTo(AppModule.holidays);
 
     final hasAdminSection = canViewRoles || canViewUsers;
-    final hasGeneralSection = canViewGeneral || canViewHolidays;
 
     return Scaffold(
       appBar: AppBar(
@@ -56,35 +54,43 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.manage_accounts_outlined,
                 title: 'navigation.users'.tr(),
                 subtitle: 'settings.users_subtitle'.tr(),
-                onTap: () async {
-                  Navigator.of(context).pushNamed(AppRoutes.users);
-                },
+                onTap:
+                    onUsersTap ??
+                    () async {
+                      Navigator.of(context).pushNamed(AppRoutes.users);
+                    },
               ),
               SizedBox(height: 10.h),
             ],
-            SizedBox(height: 14.h),
+            SizedBox(height: 6.h),
           ],
-          if (hasGeneralSection) ...[
+          if (canViewGeneral) ...[
             _SectionHeader(title: 'settings.general'.tr()),
             SizedBox(height: 8.h),
-            if (canViewGeneral) ...[
-              _SettingsTile(
-                icon: Icons.tune_outlined,
-                title: 'navigation.general_settings'.tr(),
-                subtitle: 'settings.general_subtitle'.tr(),
-                onTap: onGeneralSettingsTap,
-              ),
-              SizedBox(height: 10.h),
-            ],
-            if (canViewHolidays) ...[
-              _SettingsTile(
-                icon: Icons.event_available_outlined,
-                title: 'navigation.holidays'.tr(),
-                subtitle: 'settings.holidays_subtitle'.tr(),
-                onTap: onHolidaysTap,
-              ),
-            ],
+            _SettingsTile(
+              icon: Icons.tune_outlined,
+              title: 'navigation.general_settings'.tr(),
+              subtitle: 'settings.general_subtitle'.tr(),
+              onTap:
+                  onGeneralSettingsTap ??
+                  () async {
+                    Navigator.of(context).pushNamed(AppRoutes.generalSettings);
+                  },
+            ),
+            SizedBox(height: 16.h),
           ],
+          _SectionHeader(title: 'settings.app_preferences'.tr()),
+          SizedBox(height: 8.h),
+          _SettingsTile(
+            icon: Icons.tune_rounded,
+            title: 'settings.app_preferences'.tr(),
+            subtitle: 'settings.app_preferences_subtitle'.tr(),
+            onTap:
+                onAppPreferencesTap ??
+                () async {
+                  Navigator.of(context).pushNamed(AppRoutes.appPreferences);
+                },
+          ),
         ],
       ),
     );

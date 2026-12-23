@@ -9,5 +9,6 @@ abstract final class AppRoutes {
   static const String attendance = '/attendance';
   static const String payroll = '/payroll';
   static const String settings = '/settings';
+  static const String appPreferences = '/settings/preferences';
   static const String addAdminUser = '/users/add-admin';
 }

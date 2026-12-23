@@ -9,6 +9,7 @@ class NavDestination {
     required this.icon,
     required this.activeIcon,
     required this.screen,
+    this.isAllowed = true,
   });
 
   final AppModule module;
@@ -16,9 +17,10 @@ class NavDestination {
   final IconData icon;
   final IconData activeIcon;
   final Widget screen;
+  final bool isAllowed;
 }
 
-List<NavDestination> buildAllowedNavItems(
+List<NavDestination> buildNavDestinations(
   UserEntity user, {
   required Map<AppModule, Widget> screens,
 }) {
@@ -32,40 +34,51 @@ List<NavDestination> buildAllowedNavItems(
       screens[AppModule.generalSettings] ?? screens[AppModule.roles];
 
   return <NavDestination>[
-    if (user.hasAccessTo(AppModule.employees) &&
-        screens.containsKey(AppModule.employees))
+    if (screens.containsKey(AppModule.employees))
       NavDestination(
         module: AppModule.employees,
         labelKey: 'navigation.employees',
         icon: Icons.badge_outlined,
         activeIcon: Icons.badge,
         screen: screens[AppModule.employees]!,
+        isAllowed: user.hasAccessTo(AppModule.employees),
       ),
-    if (user.hasAccessTo(AppModule.attendance) &&
-        screens.containsKey(AppModule.attendance))
+    if (screens.containsKey(AppModule.attendance))
       NavDestination(
         module: AppModule.attendance,
         labelKey: 'navigation.attendance',
         icon: Icons.access_time_outlined,
         activeIcon: Icons.access_time,
         screen: screens[AppModule.attendance]!,
+        isAllowed: user.hasAccessTo(AppModule.attendance),
       ),
-    if (user.hasAccessTo(AppModule.payroll) &&
-        screens.containsKey(AppModule.payroll))
+    if (screens.containsKey(AppModule.payroll))
       NavDestination(
         module: AppModule.payroll,
         labelKey: 'navigation.payroll',
         icon: Icons.payments_outlined,
         activeIcon: Icons.payments,
         screen: screens[AppModule.payroll]!,
+        isAllowed: user.hasAccessTo(AppModule.payroll),
       ),
-    if (hasAnySettingsAccess && settingsWidget != null)
+    if (settingsWidget != null)
       NavDestination(
         module: AppModule.generalSettings,
         labelKey: 'navigation.settings',
         icon: Icons.settings_outlined,
         activeIcon: Icons.settings,
         screen: settingsWidget,
+        isAllowed: hasAnySettingsAccess,
       ),
   ];
+}
+
+List<NavDestination> buildAllowedNavItems(
+  UserEntity user, {
+  required Map<AppModule, Widget> screens,
+}) {
+  return buildNavDestinations(
+    user,
+    screens: screens,
+  ).where((item) => item.isAllowed).toList();
 }

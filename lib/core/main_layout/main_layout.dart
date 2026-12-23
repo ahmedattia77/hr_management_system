@@ -23,23 +23,43 @@ class MainLayout extends StatefulWidget {
 
 class _MainLayoutState extends State<MainLayout> {
   int _currentIndex = 0;
-  late List<NavDestination> _navItems = _initNavItems();
+  late List<NavDestination> _destinations;
+
+  @override
+  void initState() {
+    super.initState();
+    _destinations = _buildDestinations();
+    _currentIndex = _firstAllowedIndex();
+  }
 
   @override
   void didUpdateWidget(covariant MainLayout oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.user != widget.user) {
-      _navItems = _initNavItems();
-      if (_currentIndex >= _navItems.length) {
-        _currentIndex = 0;
+      _destinations = _buildDestinations();
+      if (_currentIndex >= _destinations.length ||
+          !_destinations[_currentIndex].isAllowed) {
+        _currentIndex = _firstAllowedIndex();
       }
     }
   }
 
-  List<NavDestination> _initNavItems() {
+  int _firstAllowedIndex() {
+    final idx = _destinations.indexWhere((d) => d.isAllowed);
+    return idx == -1 ? 0 : idx;
+  }
+
+  List<NavDestination> _buildDestinations() {
     final screens = <AppModule, Widget>{
-      for (final module in AppModule.values)
-        module: _ModulePlaceholder(labelKey: 'navigation.${module.key}'),
+      AppModule.employees: const _ModulePlaceholder(
+        labelKey: 'navigation.employees',
+      ),
+      AppModule.attendance: const _ModulePlaceholder(
+        labelKey: 'navigation.attendance',
+      ),
+      AppModule.payroll: const _ModulePlaceholder(
+        labelKey: 'navigation.payroll',
+      ),
       AppModule.generalSettings: SettingsScreen(
         user: widget.user,
         onRolesTap: () {
@@ -51,7 +71,7 @@ class _MainLayoutState extends State<MainLayout> {
                     RolesRemoteDataSourceImpl(Supabase.instance.client),
                   ),
                 )..loadRoles(),
-                child: RolesScreen(),
+                child: const RolesScreen(),
               ),
             ),
           );
@@ -59,39 +79,109 @@ class _MainLayoutState extends State<MainLayout> {
       ),
     };
 
-    return buildAllowedNavItems(widget.user, screens: screens);
+    return buildNavDestinations(widget.user, screens: screens);
+  }
+
+  void _onTap(int index) {
+    final destination = _destinations[index];
+    if (!destination.isAllowed) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('auth.no_module_permission'.tr())),
+        );
+      return;
+    }
+    setState(() => _currentIndex = index);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_navItems.isEmpty) {
+    final hasAnyAccess = _destinations.any((d) => d.isAllowed);
+    if (!hasAnyAccess) {
       return Scaffold(body: Center(child: Text('auth.no_permissions'.tr())));
     }
 
-    final safeIndex = _currentIndex.clamp(0, _navItems.length - 1);
+    final safeIndex = _currentIndex.clamp(0, _destinations.length - 1);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: IndexedStack(
         index: safeIndex,
-        children: _navItems.map((e) => e.screen).toList(),
+        children: _destinations
+            .map(
+              (d) => d.isAllowed
+                  ? d.screen
+                  : _LockedModuleScreen(labelKey: d.labelKey),
+            )
+            .toList(),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: safeIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
+        onTap: _onTap,
         type: BottomNavigationBarType.fixed,
         backgroundColor: isDark ? AppColors.textPrimary : Colors.white,
         selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: isDark ? Colors.white60 : Colors.black54,
-        items: _navItems
-            .map(
-              (item) => BottomNavigationBarItem(
-                icon: Icon(item.icon),
-                activeIcon: Icon(item.activeIcon),
-                label: item.labelKey.tr(),
-              ),
-            )
-            .toList(),
+        items: _destinations.map((d) {
+          final baseIcon = Icon(d.icon);
+          final baseActive = Icon(d.activeIcon);
+
+          return BottomNavigationBarItem(
+            icon: d.isAllowed ? baseIcon : _LockedNavIcon(child: baseIcon),
+            activeIcon: d.isAllowed
+                ? baseActive
+                : _LockedNavIcon(child: baseActive),
+            label: d.labelKey.tr(),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+class _LockedNavIcon extends StatelessWidget {
+  const _LockedNavIcon({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Opacity(opacity: 0.45, child: child),
+        Positioned(
+          right: -6,
+          top: -4,
+          child: Icon(
+            Icons.lock,
+            size: 12,
+            color: Theme.of(context).colorScheme.error,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LockedModuleScreen extends StatelessWidget {
+  const _LockedModuleScreen({required this.labelKey});
+
+  final String labelKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.lock_outline, size: 48),
+          const SizedBox(height: 12),
+          Text(labelKey.tr(), style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 6),
+          Text('auth.no_module_permission'.tr()),
+        ],
       ),
     );
   }
