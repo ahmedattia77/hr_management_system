@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/routing/auth_gate.dart';
+import 'package:hr_management_system/features/employees/presentation/cubit/employee_form_cubit.dart';
+import 'package:hr_management_system/features/employees/presentation/screens/employees_list_page.dart';
 import 'package:hr_management_system/features/settings/presentation/screen/app_preferences_screen.dart';
 import 'package:hr_management_system/features/users/data/datasources/users_remote_datasource.dart';
 import 'package:hr_management_system/features/users/presentation/cubit/create_admin_user_cubit.dart';
@@ -15,14 +17,8 @@ abstract final class AppRouter {
       case AppRoutes.initial:
         return _buildRoute(const AuthGate(), settings);
 
-      // case AppRoutes.initial:
-      //   return _buildRoute(const LoginScreen(), settings);
-
       case AppRoutes.employees:
-        return _buildRoute(
-          const _PlaceholderScreen(titleKey: 'navigation.employees'),
-          settings,
-        );
+        return _buildRoute(EmployeesListPage(), settings);
 
       case AppRoutes.users:
         return MaterialPageRoute<dynamic>(

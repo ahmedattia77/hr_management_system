@@ -56,6 +56,14 @@
   },
   "employees": {
     "title": "Employees",
+    "male": "Mail",
+    "empty": "Empty",
+    "search_hint": "Employee name",
+    "personal_info": "Personal Info",
+    "view_title": "Employees",
+    "check_in": "Check In",
+    "check_out": "Check Out",
+    "full_name": "Full Name",
     "add_employee": "Add Employee",
     "basic_info": "Basic Info",
     "work_info": "Work Info",
@@ -141,7 +149,12 @@
       "roles_load_failed": "Failed to load roles",
       "required_field": "This field is required",
       "invalid_email": "Enter a valid email address",
-      "password_min_length": "Password must be at least 6 characters"
+      "password_min_length": "Password must be at least 6 characters",
+      "permission_denied": "You do not have permission to perform this action",
+      "duplicate_national_id": "This national ID is already registered to another employee",
+      "invalid_data": "Please verify the entered data is valid",
+      "employee_not_found": "Employee not found or you do not have access permission",
+      "unexpected_error": "An unexpected error occurred, please try again"
     },
     "messages": {
       "created_success": "User created successfully"
