@@ -5,6 +5,8 @@ import 'package:hr_management_system/core/main_layout/data/nav_destination.dart'
 import 'package:hr_management_system/core/theme/app_colors.dart';
 import 'package:hr_management_system/features/auth/domain/entities/app_module.dart';
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
+import 'package:hr_management_system/features/employees/presentation/cubit/employees_cubit.dart';
+import 'package:hr_management_system/features/employees/presentation/screens/employees_list_page.dart';
 import 'package:hr_management_system/features/roles/data/datasources/roles_remote_data_source.dart';
 import 'package:hr_management_system/features/roles/data/repository/roles_repository_impl.dart';
 import 'package:hr_management_system/features/roles/presentation/cubit/roles_cubit.dart';
@@ -51,8 +53,9 @@ class _MainLayoutState extends State<MainLayout> {
 
   List<NavDestination> _buildDestinations() {
     final screens = <AppModule, Widget>{
-      AppModule.employees: const _ModulePlaceholder(
-        labelKey: 'navigation.employees',
+      AppModule.employees: BlocProvider(
+        create: (_) => EmployeesCubit()..loadEmployees(),
+        child: EmployeesListPage(user: widget.user),
       ),
       AppModule.attendance: const _ModulePlaceholder(
         labelKey: 'navigation.attendance',
@@ -84,7 +87,8 @@ class _MainLayoutState extends State<MainLayout> {
 
   void _onTap(int index) {
     final destination = _destinations[index];
-    if (!destination.isAllowed) {
+    final isSettings = destination.module == AppModule.generalSettings;
+    if (!isSettings && !destination.isAllowed) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(

@@ -68,7 +68,7 @@ List<NavDestination> buildNavDestinations(
         icon: Icons.settings_outlined,
         activeIcon: Icons.settings,
         screen: settingsWidget,
-        isAllowed: hasAnySettingsAccess,
+        isAllowed: true,
       ),
   ];
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/main_layout/main_layout.dart';
 import 'package:hr_management_system/features/auth/data/repositories/auth_repository_impl.dart';
-// import 'package:hr_management_system/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
@@ -40,7 +39,6 @@ class _AuthGateState extends State<AuthGate> {
 
         if (snapshot.connectionState == ConnectionState.waiting &&
             session == null) {
-          print('accessToken/${snapshot.data?.session?.accessToken} ');
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
@@ -71,6 +69,11 @@ class _AuthGateState extends State<AuthGate> {
                 child: const LoginScreen(),
               );
             }
+
+            // debugPrint(
+            //   'ACCESS_TOKEN: ${Supabase.instance.client.auth.currentSession?.accessToken}',
+            // );
+
             return MainLayout(user: user);
           },
         );
