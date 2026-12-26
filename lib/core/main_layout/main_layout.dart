@@ -7,6 +7,10 @@ import 'package:hr_management_system/features/auth/domain/entities/app_module.da
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
 import 'package:hr_management_system/features/employees/presentation/cubit/employees_cubit.dart';
 import 'package:hr_management_system/features/employees/presentation/screens/employees_list_page.dart';
+import 'package:hr_management_system/features/general_settings/data/datasources/settings_remote_datasource.dart';
+import 'package:hr_management_system/features/general_settings/presentation/cubit/general_settings_cubit.dart';
+import 'package:hr_management_system/features/general_settings/presentation/screens/general_settings_screen.dart';
+import 'package:hr_management_system/features/general_settings/presentation/screens/holidays_screen.dart';
 import 'package:hr_management_system/features/roles/data/datasources/roles_remote_data_source.dart';
 import 'package:hr_management_system/features/roles/data/repository/roles_repository_impl.dart';
 import 'package:hr_management_system/features/roles/presentation/cubit/roles_cubit.dart';
@@ -75,6 +79,30 @@ class _MainLayoutState extends State<MainLayout> {
                   ),
                 )..loadRoles(),
                 child: const RolesScreen(),
+              ),
+            ),
+          );
+        },
+        onGeneralSettingsTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => BlocProvider(
+                create: (_) => GeneralSettingsCubit(
+                  GeneralSettingsRemoteDatasource(Supabase.instance.client),
+                )..loadAll(),
+                child: GeneralSettingsScreen(user: widget.user),
+              ),
+            ),
+          );
+        },
+        onHolidaysTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => BlocProvider(
+                create: (_) => GeneralSettingsCubit(
+                  GeneralSettingsRemoteDatasource(Supabase.instance.client),
+                )..loadAll(),
+                child: HolidaysScreen(user: widget.user),
               ),
             ),
           );

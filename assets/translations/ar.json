@@ -9,7 +9,10 @@
     "search": "بحث",
     "cancel": "إلغاء",
     "confirm": "تأكيد",
+    "all": "الكل",
+    "none": "لا يوجد",
     "saved_success": "تم الحفظ بنجاح",
+    "added_success": "تم الاضافة بنجاح",
     "updated_success": "تم التعديل بنجاح",
     "deleted_success": "تم الحذف بنجاح",
     "confirm_update_title": "تأكيد التعديل",
@@ -40,6 +43,15 @@
     "attendance": "الحضور والانصراف",
     "payroll": "تقرير الرواتب"
   },
+  "days": {
+    "sunday": "الاحد",
+    "monday": "الاثنين",
+    "Tuesday": "الثلاثاء",
+    "wednesday": "الاربعاء",
+    "thursday": "الخميس",
+    "friday": "الجمعة",
+    "saturday": "السبت"
+  },
   "roles": {
     "permissions_required": "يجب تحديد صلاحية واحدة على الأقل",
     "title": "مجموعات الصلاحيات",
@@ -62,7 +74,7 @@
     "view_title": "الموظفين",
     "personal_info": "بيانات شخصية",
     "full_name": "الاسم بالكامل",
-     "check_in": "موعدالحضور",
+    "check_in": "موعدالحضور",
     "check_out": "موعد الانصراف",
     "add_employee": "إضافة موظف",
     "basic_info": "البيانات الأساسية",
@@ -77,6 +89,7 @@
     "contract_date": "تاريخ التعاقد",
     "salary": "الراتب",
     "check_in_time": "موعد الحضور",
+    "edit_title": "تعديل البيانات",
     "check_out_time": "موعد الانصراف"
   },
   "general_settings": {
@@ -85,6 +98,17 @@
     "deduction": "الخصم",
     "weekly_holiday_1": "يوم الإجازة الرسمي 1",
     "weekly_holiday_2": "يوم الإجازة الرسمي 2"
+  },
+  "holidays": {
+    "add_title": "اضافة عنوان",
+    "edit_title": "تعديل العنوان",
+    "type": "النوع",
+    "official": "رسمية",
+    "unofficial": "غير رسمية",
+    "date": "التاريخ",
+    "confirm_delete": "تأكيد الحذف",
+    "empty": "فارغ",
+    "name": "الاسم"
   },
   "attendance": {
     "title": "الحضور والانصراف",
@@ -120,7 +144,12 @@
     "roles_subtitle": "إدارة الأدوار وصلاحيات الصفحات",
     "users_subtitle": "إضافة المستخدمين وربطهم بالأدوار",
     "general": "إعدادات عامة",
-    "general_subtitle": "الاضافة و الخصم و الاجازات الاسبوعية"
+    "general_subtitle": "الاضافة و الخصم و الاجازات الاسبوعية",
+    "overtime_rate": "معدل الوقت الاضافي",
+    "deduction_rate": "معدل الخصم",
+    "weekly_holiday_1": "يوم الإجازة الرسمي 1",
+    "weekly_holiday_2": "يوم الإجازة الرسمي 2",
+    "holidays_subtitle": "الإعدادات الإجازات"
   },
   "users": {
     "add_admin_title": "اضافة مستخدم",
