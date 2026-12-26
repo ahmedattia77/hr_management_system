@@ -12,6 +12,7 @@ class SettingsScreen extends StatelessWidget {
     this.onRolesTap,
     this.onUsersTap,
     this.onGeneralSettingsTap,
+    this.onHolidaysTap,
     this.onAppPreferencesTap,
   });
 
@@ -19,6 +20,7 @@ class SettingsScreen extends StatelessWidget {
   final VoidCallback? onRolesTap;
   final VoidCallback? onUsersTap;
   final VoidCallback? onGeneralSettingsTap;
+  final VoidCallback? onHolidaysTap;
   final VoidCallback? onAppPreferencesTap;
 
   @override
@@ -75,6 +77,17 @@ class SettingsScreen extends StatelessWidget {
                   onGeneralSettingsTap ??
                   () async {
                     Navigator.of(context).pushNamed(AppRoutes.generalSettings);
+                  },
+            ),
+            SizedBox(height: 10.h),
+            _SettingsTile(
+              icon: Icons.event_available_outlined,
+              title: 'navigation.holidays'.tr(),
+              subtitle: 'settings.holidays_subtitle'.tr(),
+              onTap:
+                  onHolidaysTap ??
+                  () async {
+                    Navigator.of(context).pushNamed(AppRoutes.holidays);
                   },
             ),
             SizedBox(height: 16.h),

@@ -9,6 +9,8 @@
     "search": "Search",
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "all": "All",
+    "none": "Non",
     "saved_success": "Saved successfully",
     "updated_success": "Updated successfully",
     "deleted_success": "Deleted successfully",
@@ -77,14 +79,24 @@
     "contract_date": "Contract Date",
     "salary": "Salary",
     "check_in_time": "Check-in Time",
+    "edit_title": "Edit Info",
     "check_out_time": "Check-out Time"
   },
   "general_settings": {
     "title": "General Settings",
     "overtime": "Overtime",
-    "deduction": "Deduction",
-    "weekly_holiday_1": "Weekly Holiday 1",
-    "weekly_holiday_2": "Weekly Holiday 2"
+    "deduction": "Deduction"
+  },
+  "holidays": {
+    "add_title": "Add Title",
+    "edit_title": "Edit Title",
+    "type": "type",
+    "official": "Official",
+    "unofficial": "unofficial",
+    "date": "Date",
+    "confirm_delete": "Confirm Delete",
+    "empty": "Empty",
+    "name": "Name"
   },
   "attendance": {
     "title": "Attendance",
@@ -106,6 +118,15 @@
     "overtime_amount": "Overtime Hours",
     "deduction_amount": "Deduction Hours"
   },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "Tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
   "settings": {
     "administration": "Administration & Permissions",
     "roles_subtitle": "Manage roles and page permissions",
@@ -119,7 +140,12 @@
     "theme": "Theme",
     "theme_light": "Light",
     "theme_dark": "Dark",
-    "logout_subtitle": "End the current session"
+    "logout_subtitle": "End the current session",
+    "overtime_rate": "Overtime Rate",
+    "deduction_rate": "Deduction Rate",
+    "weekly_holiday_1": "Weekly Holiday 1",
+    "weekly_holiday_2": "Weekly Holiday 2",
+    "holidays_subtitle": "Manage holidays"
   },
   "users": {
     "title": "System Users",
