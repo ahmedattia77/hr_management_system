@@ -14,15 +14,21 @@ class SupabaseErrorMapper {
         case '23505':
           if (context == 'holiday') return 'errors.duplicate_holiday_date';
           if (context == 'settings') return 'errors.duplicate_settings';
+          if (context == 'attendance') return 'errors.duplicate_attendance';
           return 'errors.duplicate_national_id';
         case '23514':
-          return context == 'settings'
-              ? 'errors.invalid_settings_values'
-              : 'errors.invalid_data';
+          if (context == 'settings') return 'errors.invalid_settings_values';
+          if (context == 'attendance') return 'errors.invalid_attendance_times';
+          return 'errors.invalid_data';
         case 'PGRST116':
-          return context == 'settings'
-              ? 'errors.settings_not_found'
-              : 'errors.employee_not_found';
+          if (context == 'settings') return 'errors.settings_not_found';
+          if (context == 'attendance') return 'errors.attendance_not_found';
+          return 'errors.employee_not_found';
+        case 'P0001':
+          if (context == 'attendance') return 'errors.attendance_on_holiday';
+          return error.message.isNotEmpty
+              ? error.message
+              : 'errors.unexpected_error';
         case '23503':
           return 'errors.foreign_key_violation';
         case '22P02':

@@ -30,6 +30,38 @@ class EmployeesCubit extends Cubit<EmployeesState> {
     }
   }
 
+  Future<List<EmployeeLookupOption>> loadAttendanceEmployeeOptions({
+    String? search,
+    bool forceRefresh = false,
+  }) async {
+    final hasCache = state.attendanceEmployeeOptions.isNotEmpty;
+    final trimmed = search?.trim() ?? '';
+
+    if (hasCache && !forceRefresh && trimmed.isEmpty) {
+      return state.attendanceEmployeeOptions;
+    }
+
+    emit(state.copyWith(isLoadingEmployeeOptions: true));
+    try {
+      final options = await _remoteDataSource.getAttendanceEmployeeOptions(
+        search: trimmed.isEmpty ? null : trimmed,
+      );
+
+      emit(
+        state.copyWith(
+          attendanceEmployeeOptions: trimmed.isEmpty
+              ? options
+              : state.attendanceEmployeeOptions,
+          isLoadingEmployeeOptions: false,
+        ),
+      );
+      return options;
+    } catch (_) {
+      emit(state.copyWith(isLoadingEmployeeOptions: false));
+      return state.attendanceEmployeeOptions;
+    }
+  }
+
   Future<void> deleteEmployee(String id) async {
     emit(state.copyWith(isDeleting: true, clearError: true));
     try {

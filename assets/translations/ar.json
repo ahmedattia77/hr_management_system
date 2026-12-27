@@ -7,6 +7,7 @@
     "add": "إضافة",
     "view": "عرض",
     "search": "بحث",
+    "actions": "الخيارات",
     "cancel": "إلغاء",
     "confirm": "تأكيد",
     "all": "الكل",
@@ -120,6 +121,10 @@
     "check_out": "وقت الانصراف",
     "present": "حاضر",
     "absent": "غائب",
+    "employee": "أسم الموظف",
+    "export_excel": "تصدير شيت اكسيل",
+    "date": "التاريخ",
+    "notes": "ملاحظة",
     "leave": "إجازة"
   },
   "payroll": {

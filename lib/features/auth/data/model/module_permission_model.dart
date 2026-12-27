@@ -23,17 +23,20 @@ class ModulePermissionModel extends ModulePermissionEntity {
     return ModulePermissionModel(
       module: resolvedModule,
       canView: (json['view'] ?? json['can_view']) as bool? ?? false,
-      canCreate: (json['create'] ?? json['can_create']) as bool? ?? false,
-      canUpdate: (json['update'] ?? json['can_update']) as bool? ?? false,
+      canCreate:
+          (json['add'] ?? json['create'] ?? json['can_create']) as bool? ??
+          false,
+      canUpdate:
+          (json['edit'] ?? json['update'] ?? json['can_update']) as bool? ??
+          false,
       canDelete: (json['delete'] ?? json['can_delete']) as bool? ?? false,
     );
   }
 
   Map<String, dynamic> toJson() => {
-    'module': module.key,
-    'can_view': canView,
-    'can_create': canCreate,
-    'can_update': canUpdate,
-    'can_delete': canDelete,
+    'add': canCreate,
+    'edit': canUpdate,
+    'view': canView,
+    'delete': canDelete,
   };
 }

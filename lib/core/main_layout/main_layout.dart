@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_management_system/core/main_layout/data/nav_destination.dart';
 import 'package:hr_management_system/core/theme/app_colors.dart';
+import 'package:hr_management_system/features/attendance/data/datasources/attendance_remote_datasource.dart';
+import 'package:hr_management_system/features/attendance/presentation/cubit/attendance_cubit.dart';
+import 'package:hr_management_system/features/attendance/presentation/screens/attendance_screen.dart';
 import 'package:hr_management_system/features/auth/domain/entities/app_module.dart';
 import 'package:hr_management_system/features/auth/domain/entities/user_entity.dart';
 import 'package:hr_management_system/features/employees/presentation/cubit/employees_cubit.dart';
@@ -61,12 +64,33 @@ class _MainLayoutState extends State<MainLayout> {
         create: (_) => EmployeesCubit()..loadEmployees(),
         child: EmployeesListPage(user: widget.user),
       ),
-      AppModule.attendance: const _ModulePlaceholder(
-        labelKey: 'navigation.attendance',
+
+      // AppModule.attendance: BlocProvider<AttendanceCubit>(
+      //   create: (_) => AttendanceCubit(
+      //     AttendanceRemoteDataSource(Supabase.instance.client),
+      //   )..loadAttendance(),
+      //   child: AttendanceScreen(
+      //     employees: [],
+      //     user: widget.user),
+      // ),
+      AppModule.attendance: MultiBlocProvider(
+        providers: [
+          BlocProvider<AttendanceCubit>(
+            create: (_) => AttendanceCubit(
+              AttendanceRemoteDataSource(Supabase.instance.client),
+            )..loadAttendance(),
+          ),
+          BlocProvider<EmployeesCubit>(
+            create: (_) => EmployeesCubit()..loadAttendanceEmployeeOptions(),
+          ),
+        ],
+        child: AttendanceScreen(employees: const [], user: widget.user),
       ),
+
       AppModule.payroll: const _ModulePlaceholder(
         labelKey: 'navigation.payroll',
       ),
+
       AppModule.generalSettings: SettingsScreen(
         user: widget.user,
         onRolesTap: () {
