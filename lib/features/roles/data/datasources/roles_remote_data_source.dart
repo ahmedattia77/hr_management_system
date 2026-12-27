@@ -53,11 +53,6 @@ class RolesRemoteDataSourceImpl implements RolesRemoteDataSource {
     return RoleModel.fromJson(Map<String, dynamic>.from(response));
   }
 
-  // @override
-  // Future<void> deleteRole(String roleId) async {
-  //   await _client.from(_table).delete().eq('id', roleId);
-  // }
-
   @override
   Future<void> deleteRole(String roleId) async {
     try {
