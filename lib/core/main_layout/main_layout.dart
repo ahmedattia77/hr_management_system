@@ -14,6 +14,9 @@ import 'package:hr_management_system/features/general_settings/data/datasources/
 import 'package:hr_management_system/features/general_settings/presentation/cubit/general_settings_cubit.dart';
 import 'package:hr_management_system/features/general_settings/presentation/screens/general_settings_screen.dart';
 import 'package:hr_management_system/features/general_settings/presentation/screens/holidays_screen.dart';
+import 'package:hr_management_system/features/payroll_report/data/repo/payroll_repository_impl.dart';
+import 'package:hr_management_system/features/payroll_report/presentation/cubit/payroll_cubit.dart';
+import 'package:hr_management_system/features/payroll_report/presentation/screens/payroll_screen.dart';
 import 'package:hr_management_system/features/roles/data/datasources/roles_remote_data_source.dart';
 import 'package:hr_management_system/features/roles/data/repository/roles_repository_impl.dart';
 import 'package:hr_management_system/features/roles/presentation/cubit/roles_cubit.dart';
@@ -87,8 +90,10 @@ class _MainLayoutState extends State<MainLayout> {
         child: AttendanceScreen(employees: const [], user: widget.user),
       ),
 
-      AppModule.payroll: const _ModulePlaceholder(
-        labelKey: 'navigation.payroll',
+      AppModule.payroll: BlocProvider<PayrollCubit>(
+        create: (_) =>
+            PayrollCubit(PayrollRepositoryImpl(Supabase.instance.client)),
+        child: const PayrollScreen(),
       ),
 
       AppModule.generalSettings: SettingsScreen(
