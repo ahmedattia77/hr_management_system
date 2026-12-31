@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +17,7 @@ import '../cubit/attendance_state.dart';
 import '../widgets/attendance_actions_bar.dart';
 import '../widgets/attendance_filter_bar.dart';
 import '../widgets/attendance_import_summary_dialog.dart';
+import '../widgets/attendance_pagination_bar.dart';
 import '../widgets/attendance_table_section.dart';
 
 class AttendanceScreen extends StatefulWidget {
@@ -35,6 +38,7 @@ class AttendanceScreen extends StatefulWidget {
 
 class _AttendanceScreenState extends State<AttendanceScreen> {
   final TextEditingController _searchController = TextEditingController();
+  Timer? _searchDebounce;
   String _searchQuery = '';
   DateTime? _fromDate;
   DateTime? _toDate;
@@ -60,15 +64,34 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
   void _reloadAttendance() {
-    context.read<AttendanceCubit>().loadAttendance(
+    context.read<AttendanceCubit>().applyFilters(
+      searchQuery: _searchQuery,
       fromDate: _fromDate,
+      clearFromDate: _fromDate == null,
       toDate: _toDate,
+      clearToDate: _toDate == null,
     );
+  }
+
+  void _onSearchChanged(String value) {
+    _searchQuery = value;
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      if (!mounted) return;
+      context.read<AttendanceCubit>().applyFilters(
+        searchQuery: _searchQuery,
+        fromDate: _fromDate,
+        clearFromDate: _fromDate == null,
+        toDate: _toDate,
+        clearToDate: _toDate == null,
+      );
+    });
   }
 
   Future<void> _pickDate({required bool isFrom}) async {
@@ -103,13 +126,18 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   void _clearFilters() {
+    _searchDebounce?.cancel();
     setState(() {
       _searchController.clear();
       _searchQuery = '';
       _fromDate = null;
       _toDate = null;
     });
-    _reloadAttendance();
+    context.read<AttendanceCubit>().applyFilters(
+      searchQuery: '',
+      clearFromDate: true,
+      clearToDate: true,
+    );
   }
 
   Map<String, String> _buildEmployeeNamesMap(EmployeesState employeesState) {
@@ -163,33 +191,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     }
 
     return map;
-  }
-
-  List<AttendanceModel> _filterByName(
-    List<AttendanceModel> records,
-    Map<String, String> employeeNamesById,
-    Map<String, String> departmentNamesById,
-  ) {
-    final q = _searchQuery.trim().toLowerCase();
-    if (q.isEmpty) return records;
-
-    return records.where((record) {
-      final recordName = record.employeeName?.trim();
-      final name =
-          ((recordName != null && recordName.isNotEmpty)
-                  ? recordName
-                  : employeeNamesById[record.employeeId] ?? '')
-              .toLowerCase();
-
-      final recordDept = record.departmentName?.trim();
-      final dept =
-          ((recordDept != null && recordDept.isNotEmpty)
-                  ? recordDept
-                  : departmentNamesById[record.employeeId] ?? '')
-              .toLowerCase();
-
-      return name.contains(q) || dept.contains(q);
-    }).toList();
   }
 
   Future<List<AttendanceEmployeeOption>> _resolveEmployeeOptions() async {
@@ -430,12 +431,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               final isSubmitting =
                   _isExcelBusy ||
                   (state is AttendanceLoaded && state.isSubmitting);
+              final isPageLoading =
+                  state is AttendanceLoaded && state.isPageLoading;
               final records = state is AttendanceLoaded
-                  ? _filterByName(
-                      state.records,
-                      employeeNamesById,
-                      departmentNamesById,
-                    )
+                  ? state.records
                   : const <AttendanceModel>[];
 
               return RefreshIndicator(
@@ -447,9 +446,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       searchController: _searchController,
                       fromDate: _fromDate,
                       toDate: _toDate,
-                      onSearchChanged: (value) {
-                        setState(() => _searchQuery = value);
-                      },
+                      onSearchChanged: _onSearchChanged,
                       onPickFromDate: () => _pickDate(isFrom: true),
                       onPickToDate: () => _pickDate(isFrom: false),
                       onClearFilters: _clearFilters,
@@ -458,7 +455,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     AttendanceActionsBar(
                       canCreate: canCreate,
                       canExport: canExport,
-                      // showAddButton: false,
                       isBusy: isSubmitting,
                       onAdd: _onAddTap,
                       onImportExcel: _onImportExcel,
@@ -491,16 +487,36 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                           ),
                         ),
                       )
-                    else
-                      AttendanceTableSection(
-                        records: records,
-                        employeeNamesById: employeeNamesById,
-                        departmentNamesById: departmentNamesById,
-                        canEdit: canEdit,
-                        canDelete: canDelete,
-                        onEdit: _onEditTap,
-                        onDelete: _onDeleteTap,
+                    else ...[
+                      Opacity(
+                        opacity: isPageLoading ? 0.55 : 1,
+                        child: IgnorePointer(
+                          ignoring: isPageLoading,
+                          child: AttendanceTableSection(
+                            records: records,
+                            employeeNamesById: employeeNamesById,
+                            departmentNamesById: departmentNamesById,
+                            canEdit: canEdit,
+                            canDelete: canDelete,
+                            onEdit: _onEditTap,
+                            onDelete: _onDeleteTap,
+                          ),
+                        ),
                       ),
+                      if (state is AttendanceLoaded) ...[
+                        SizedBox(height: 14.h),
+                        AttendancePaginationBar(
+                          currentPage: state.currentPage,
+                          totalPages: state.totalPages,
+                          totalCount: state.totalCount,
+                          pageSize: state.pageSize,
+                          isDisabled: isPageLoading || isSubmitting,
+                          onPageSelected: (page) {
+                            context.read<AttendanceCubit>().goToPage(page);
+                          },
+                        ),
+                      ],
+                    ],
                   ],
                 ),
               );

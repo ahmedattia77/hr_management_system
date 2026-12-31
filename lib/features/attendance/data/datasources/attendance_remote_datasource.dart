@@ -27,6 +27,51 @@ class AttendanceRemoteDataSource {
     )
   ''';
 
+  Future<AttendancePageResult> getAttendancePage({
+    int page = 1,
+    int pageSize = 20,
+    String? search,
+    DateTime? fromDate,
+    DateTime? toDate,
+  }) async {
+    try {
+      final trimmedSearch = search?.trim();
+      final response = await _client.rpc(
+        'get_attendance_page',
+        params: {
+          'p_page': page,
+          'p_page_size': pageSize,
+          'p_search': (trimmedSearch == null || trimmedSearch.isEmpty)
+              ? null
+              : trimmedSearch,
+          'p_from_date': fromDate != null ? _formatDate(fromDate) : null,
+          'p_to_date': toDate != null ? _formatDate(toDate) : null,
+        },
+      );
+
+      final rows = (response as List<dynamic>)
+          .map((row) => Map<String, dynamic>.from(row as Map))
+          .toList();
+
+      final totalCount = rows.isEmpty
+          ? 0
+          : ((rows.first['total_count'] as num?)?.toInt() ?? rows.length);
+
+      final items = rows.map(AttendanceModel.fromRpcJson).toList();
+
+      return AttendancePageResult(
+        items: items,
+        totalCount: totalCount,
+        page: page,
+        pageSize: pageSize,
+      );
+    } on PostgrestException catch (e) {
+      throw Exception(
+        SupabaseErrorMapper.mapToException(e, context: 'attendance'),
+      );
+    }
+  }
+
   Future<List<AttendanceModel>> getAttendanceRecords({
     String? employeeId,
     DateTime? fromDate,

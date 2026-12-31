@@ -113,7 +113,8 @@
     "export_excel": "Export Excel",
     "date": "Date",
     "notes": "Notes",
-    "leave": "Leave"
+    "leave": "Leave",
+    "pagination_summary": "Showing {start}–{end} of {total}"
   },
   "payroll": {
     "title": "Payroll Report",

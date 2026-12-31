@@ -124,6 +124,7 @@
     "employee": "أسم الموظف",
     "export_excel": "تصدير شيت اكسيل",
     "date": "التاريخ",
+    "pagination_summary": "عرض {start}–{end} من {total}",
     "notes": "ملاحظة",
     "leave": "إجازة"
   },

@@ -1,3 +1,22 @@
+class AttendancePageResult {
+  final List<AttendanceModel> items;
+  final int totalCount;
+  final int page;
+  final int pageSize;
+
+  const AttendancePageResult({
+    required this.items,
+    required this.totalCount,
+    required this.page,
+    required this.pageSize,
+  });
+
+  int get totalPages => totalCount == 0 ? 1 : (totalCount / pageSize).ceil();
+
+  bool get hasNextPage => page < totalPages;
+  bool get hasPreviousPage => page > 1;
+}
+
 class AttendanceModel {
   final String? id;
   final String employeeId;
@@ -52,6 +71,26 @@ class AttendanceModel {
       departmentName: department?['name'] as String?,
       employeeCheckInTime: employee?['check_in_time'] as String?,
       employeeCheckOutTime: employee?['check_out_time'] as String?,
+    );
+  }
+
+  factory AttendanceModel.fromRpcJson(Map<String, dynamic> json) {
+    return AttendanceModel(
+      id: json['id'] as String?,
+      employeeId: json['employee_id'] as String,
+      attendanceDate: DateTime.parse(json['attendance_date'] as String),
+      checkIn: json['check_in'] as String,
+      checkOut: json['check_out'] as String,
+      notes: json['notes'] as String?,
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'] as String)
+          : null,
+      updatedAt: json['updated_at'] != null
+          ? DateTime.parse(json['updated_at'] as String)
+          : null,
+      createdBy: json['created_by'] as String?,
+      employeeName: json['employee_name'] as String?,
+      departmentName: json['department_name'] as String?,
     );
   }
 
