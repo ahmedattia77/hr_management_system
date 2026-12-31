@@ -14,6 +14,7 @@ Mobile HR management application built with Flutter and Supabase, featuring role
 - **`prevent_attendance_on_holiday`** (`TRIGGER`, `SECURITY DEFINER`): Blocks inserting/recording attendance entries on holiday dates at the database layer.
 - **`resolve_login_email`** (`SECURITY DEFINER`): Resolves a login identifier (e.g., username/code) to an email during sign-in without exposing user records publicly.
 - **`set_updated_at`** (`TRIGGER`, `SECURITY INVOKER`): Automatically updates `updated_at` timestamps on row modifications.
+- **`get_payroll_report_page`** (`SECURITY DEFINER`): Calculates and returns paginated monthly payroll reports (base salary using a 30-day standard, attendance/absent days, overtime/deduction hours and amounts, and net salary) with built-in authentication and RBAC checks (is_full_access or permissions.payroll.view) to prevent unauthorized access.
 
 ### Row-Level Security (RLS) by Role & Permissions
 - Access is enforced per **Role** and **Module + Action** (`view`, `create`, `update`, `delete`) inside PostgreSQL policies rather than relying only on Flutter UI guards.
@@ -22,13 +23,13 @@ Mobile HR management application built with Flutter and Supabase, featuring role
 
 
 
-## Demo Video
-
-<!-- Drag & drop your .mp4 on GitHub editor and paste the generated link here -->
-<!-- <video src="" controls width="320"></video> -->
-
+## Demo Video (attendance)
 
 https://github.com/user-attachments/assets/6c9fe1b1-c348-4cb0-9297-438f7cf9cc47
+
+## Demo Video (payroll report)
+
+https://github.com/user-attachments/assets/dbb7e011-c699-42df-b438-fa502ec0799f
 
 
 
